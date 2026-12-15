@@ -1,0 +1,95 @@
+
+> uchebny-ritm@1.0.0 test:e2e
+> playwright test --workers=1
+
+
+Running 5 tests using 1 worker
+
+  ✓  1 e2e/base.spec.mjs:3:1 › E2E-BASE-01 — родитель выбирает ребёнка, выбор сохраняется (415ms)
+  ✘  2 e2e/reminders.spec.mjs:3:1 › R05 — при ошибке записи интерфейс сообщает об ошибке и сохраняет старое время (5.3s)
+  ✘  3 e2e/reminders.spec.mjs:26:1 › E2E-REM-01 — расписания двух детей сохраняются после перезагрузки (5.5s)
+  ✓  4 e2e/weekly.spec.mjs:3:1 › E2E-WEEK-01 — недельный отчёт меняется вместе с ребёнком и периодом (455ms)
+  ✓  5 e2e/weekly.spec.mjs:16:1 › E2E-WEEK-02 — на телефоне управление периодом видно без горизонтальной прокрутки (250ms)
+
+
+  1) e2e/reminders.spec.mjs:3:1 › R05 — при ошибке записи интерфейс сообщает об ошибке и сохраняет старое время
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Не удалось сохранить время. Попробуйте ещё раз."
+    Received: "Время сохранено"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <p role="status" id="reminder-status">Время сохранено</p>
+           - unexpected value "Время сохранено"
+
+
+      18 |   await input.fill('18:30');
+      19 |   await page.getByRole('button', { name: 'Сохранить время' }).click();
+    > 20 |   await expect(page.getByRole('status')).toHaveText('Не удалось сохранить время. Попробуйте ещё раз.');
+         |                                          ^
+      21 |   await expect(input).toHaveValue('18:30');
+      22 |   const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem('study-rhythm')));
+      23 |   expect(persisted.reminders.anya).toBe('17:00');
+        at ./e2e/reminders.spec.mjs:20:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/reminders-R05-—-при-ошибке-68cf7-ке-и-сохраняет-старое-время/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/reminders-R05-—-при-ошибке-68cf7-ке-и-сохраняет-старое-время/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reminders-R05-—-при-ошибке-68cf7-ке-и-сохраняет-старое-время/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/reminders-R05-—-при-ошибке-68cf7-ке-и-сохраняет-старое-время/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/reminders.spec.mjs:26:1 › E2E-REM-01 — расписания двух детей сохраняются после перезагрузки
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('Время занятия')
+    Expected: "18:05"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Время занятия') with timeout 5000ms
+      - waiting for getByLabel('Время занятия')
+        14 × locator resolved to <input required="" type="time" id="reminder-time"/>
+           - unexpected value ""
+
+
+      45 |   await expect(time).toHaveValue('17:15');
+      46 |   await child.selectOption('anya');
+    > 47 |   await expect(time).toHaveValue('18:05');
+         |                      ^
+      48 | });
+      49 |
+        at ./e2e/reminders.spec.mjs:47:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/reminders-E2E-REM-01-—-рас-3fbf8-раняются-после-перезагрузки/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/reminders-E2E-REM-01-—-рас-3fbf8-раняются-после-перезагрузки/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reminders-E2E-REM-01-—-рас-3fbf8-раняются-после-перезагрузки/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/reminders-E2E-REM-01-—-рас-3fbf8-раняются-после-перезагрузки/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e/reminders.spec.mjs:3:1 › R05 — при ошибке записи интерфейс сообщает об ошибке и сохраняет старое время
+    e2e/reminders.spec.mjs:26:1 › E2E-REM-01 — расписания двух детей сохраняются после перезагрузки
+  3 passed (14.1s)
