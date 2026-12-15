@@ -33,6 +33,22 @@
         <div><dt>Средний балл</dt><dd id="all-average"></dd></div>
       </dl>
     </section>
+    <section class="panel week" aria-labelledby="week-title">
+      <div class="section-top">
+        <div>
+          <h2 id="week-title">Неделя</h2>
+          <p id="week-period" class="muted"></p>
+        </div>
+        <div class="period-controls">
+          <button type="button" id="week-prev" aria-label="Предыдущая неделя">‹</button>
+          <button type="button" id="week-next" aria-label="Следующая неделя">›</button>
+        </div>
+      </div>
+      <dl class="stats week-stats">
+        <div><dt>Выполнено</dt><dd id="week-completed" data-testid="week-completed"></dd></div>
+        <div><dt>Средний балл</dt><dd id="week-average" data-testid="week-average"></dd></div>
+      </dl>
+    </section>
     <section class="panel subjects" aria-labelledby="subjects-title">
       <h2 id="subjects-title">По предметам</h2>
       <div id="subjects"></div>

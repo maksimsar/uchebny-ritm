@@ -1,6 +1,13 @@
-import { children, events } from './data.mjs';
+import { children, demoDate, events } from './data.mjs';
 import { overview, parseSelection, STORAGE_KEY } from './model.mjs';
 
+import { weeklyReport } from './weekly.mjs';
+
+const dates = new Intl.DateTimeFormat('ru-RU', {
+  timeZone: 'Europe/Moscow', day: 'numeric', month: 'long',
+});
+let weekOffset = 0;
+const nextWeek = document.querySelector('#week-next');
 const select = document.querySelector('#child');
 for (const child of children) select.add(new Option(child.name, child.id));
 
@@ -11,6 +18,13 @@ function render() {
   document.querySelector('#profile').textContent = `${child.name} · ${child.className}`;
   document.querySelector('#all-completed').textContent = progress.completed;
   document.querySelector('#all-average').textContent = progress.average === null ? '—' : `${progress.average}%`;
+
+  const week = weeklyReport(events, child.id, demoDate, weekOffset);
+  document.querySelector('#week-period').textContent =
+    `${dates.format(week.start)} — ${dates.format(week.end - 1)}`;
+  document.querySelector('#week-completed').textContent = week.completed;
+  document.querySelector('#week-average').textContent = week.average === null ? '—' : `${week.average}%`;
+  nextWeek.disabled = weekOffset >= 0;
 
   const subjects = document.querySelector('#subjects');
   subjects.replaceChildren();
@@ -31,6 +45,14 @@ function render() {
   }
 }
 
+document.querySelector('#week-prev').addEventListener('click', () => {
+  weekOffset -= 1;
+  render();
+});
+nextWeek.addEventListener('click', () => {
+  weekOffset += 1;
+  render();
+});
 select.value = parseSelection(localStorage.getItem(STORAGE_KEY));
 select.addEventListener('change', () => {
   try {

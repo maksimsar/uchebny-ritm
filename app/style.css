@@ -47,3 +47,13 @@ progress::-webkit-progress-value { background: var(--accent); }
   main { padding-top: 22px; }
   .intro, .summary { align-items: flex-start; flex-direction: column; gap: 13px; }
 }
+.section-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.section-top h2 { margin-bottom: 1px; }
+.muted { color: var(--muted); font-size: .9rem; }
+.period-controls { display: flex; gap: 5px; }
+button { cursor: pointer; }
+.period-controls button { border: 1px solid var(--border); border-radius: 8px; background: #f7faf6; color: var(--dark); min-width: 39px; min-height: 39px; font-size: 1.4rem; line-height: 1; }
+.period-controls button:disabled { opacity: .43; cursor: default; }
+.week-stats { margin-top: 16px; }
+.week-stats dt { color: var(--muted); }
+.week-stats dd { font-size: 1.7rem; }
