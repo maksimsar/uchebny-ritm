@@ -1,0 +1,10 @@
+
+> uchebny-ritm@1.0.0 test:e2e
+> playwright test --workers=1
+
+
+Running 1 test using 1 worker
+
+  ✓  1 e2e/base.spec.mjs:3:1 › E2E-BASE-01 — родитель выбирает ребёнка, выбор сохраняется (508ms)
+
+  1 passed (5.6s)

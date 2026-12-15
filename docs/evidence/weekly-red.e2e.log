@@ -1,0 +1,54 @@
+
+> uchebny-ritm@1.0.0 test:e2e
+> playwright test --workers=1
+
+
+Running 3 tests using 1 worker
+
+  ✓  1 e2e/base.spec.mjs:3:1 › E2E-BASE-01 — родитель выбирает ребёнка, выбор сохраняется (451ms)
+  ✘  2 e2e/weekly.spec.mjs:3:1 › E2E-WEEK-01 — недельный отчёт меняется вместе с ребёнком и периодом (5.2s)
+  ✓  3 e2e/weekly.spec.mjs:16:1 › E2E-WEEK-02 — на телефоне управление периодом видно без горизонтальной прокрутки (515ms)
+
+
+  1) e2e/weekly.spec.mjs:3:1 › E2E-WEEK-01 — недельный отчёт меняется вместе с ребёнком и периодом ─
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('region', { name: 'Неделя' }).getByTestId('week-completed')
+    Expected: "1"
+    Received: "4"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('region', { name: 'Неделя' }).getByTestId('week-completed') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Неделя' }).getByTestId('week-completed')
+        14 × locator resolved to <dd id="week-completed" data-testid="week-completed">4</dd>
+           - unexpected value "4"
+
+
+       5 |   await page.getByLabel('Ребёнок').selectOption('misha');
+       6 |   const weekly = page.getByRole('region', { name: 'Неделя' });
+    >  7 |   await expect(weekly.getByTestId('week-completed')).toHaveText('1');
+         |                                                      ^
+       8 |   await expect(weekly.getByTestId('week-average')).toHaveText('80%');
+       9 |   await weekly.getByRole('button', { name: 'Предыдущая неделя' }).click();
+      10 |   await expect(weekly.getByTestId('week-average')).toHaveText('90%');
+        at ./e2e/weekly.spec.mjs:7:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/weekly-E2E-WEEK-01-—-недел-67b19-месте-с-ребёнком-и-периодом/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/weekly-E2E-WEEK-01-—-недел-67b19-месте-с-ребёнком-и-периодом/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/weekly-E2E-WEEK-01-—-недел-67b19-месте-с-ребёнком-и-периодом/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/weekly-E2E-WEEK-01-—-недел-67b19-месте-с-ребёнком-и-периодом/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/weekly.spec.mjs:3:1 › E2E-WEEK-01 — недельный отчёт меняется вместе с ребёнком и периодом ──
+  2 passed (12.9s)

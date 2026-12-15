@@ -1,0 +1,158 @@
+TAP version 13
+# Subtest: BASE-01 — считает задания выбранного ребёнка
+ok 1 - BASE-01 — считает задания выбранного ребёнка
+  ---
+  duration_ms: 0.86425
+  ...
+# Subtest: BASE-02 — средний балл округляется один раз
+ok 2 - BASE-02 — средний балл округляется один раз
+  ---
+  duration_ms: 0.142
+  ...
+# Subtest: BASE-03 — разбивка по предметам исключает запланированные задания
+ok 3 - BASE-03 — разбивка по предметам исключает запланированные задания
+  ---
+  duration_ms: 0.547292
+  ...
+# Subtest: BASE-04 — у ребёнка без выполненных заданий балла нет
+ok 4 - BASE-04 — у ребёнка без выполненных заданий балла нет
+  ---
+  duration_ms: 0.418417
+  ...
+# Subtest: BASE-05 — повреждённые или неизвестные настройки восстанавливаются
+ok 5 - BASE-05 — повреждённые или неизвестные настройки восстанавливаются
+  ---
+  duration_ms: 0.424583
+  ...
+# Subtest: W01 — начало следующей недели не входит в отчёт
+not ok 6 - W01 — начало следующей недели не входит в отчёт
+  ---
+  duration_ms: 0.939875
+  location: './test/weekly.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/weekly.test.mjs:14:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: W02 — после полуночи в понедельник по Москве начинается новая неделя
+not ok 7 - W02 — после полуночи в понедельник по Москве начинается новая неделя
+  ---
+  duration_ms: 0.186417
+  location: './test/weekly.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    0 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/weekly.test.mjs:19:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: W03 — повторная доставка события не создаёт второе задание
+not ok 8 - W03 — повторная доставка события не создаёт второе задание
+  ---
+  duration_ms: 0.094
+  location: './test/weekly.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/weekly.test.mjs:24:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: W04 — результаты другого ребёнка не попадают в отчёт
+not ok 9 - W04 — результаты другого ребёнка не попадают в отчёт
+  ---
+  duration_ms: 0.083584
+  location: './test/weekly.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/weekly.test.mjs:28:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: W05 — у пустой недели нет среднего балла
+not ok 10 - W05 — у пустой недели нет среднего балла
+  ---
+  duration_ms: 0.455167
+  location: './test/weekly.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    NaN !== null
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: NaN
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/weekly.test.mjs:32:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 5
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.479167

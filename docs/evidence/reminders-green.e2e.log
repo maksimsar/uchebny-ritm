@@ -1,0 +1,14 @@
+
+> uchebny-ritm@1.0.0 test:e2e
+> playwright test --workers=1
+
+
+Running 5 tests using 1 worker
+
+  ✓  1 e2e/base.spec.mjs:3:1 › E2E-BASE-01 — родитель выбирает ребёнка, выбор сохраняется (406ms)
+  ✓  2 e2e/reminders.spec.mjs:3:1 › R05 — при ошибке записи интерфейс сообщает об ошибке и сохраняет старое время (344ms)
+  ✓  3 e2e/reminders.spec.mjs:26:1 › E2E-REM-01 — расписания двух детей сохраняются после перезагрузки (391ms)
+  ✓  4 e2e/weekly.spec.mjs:3:1 › E2E-WEEK-01 — недельный отчёт меняется вместе с ребёнком и периодом (341ms)
+  ✓  5 e2e/weekly.spec.mjs:16:1 › E2E-WEEK-02 — на телефоне управление периодом видно без горизонтальной прокрутки (219ms)
+
+  5 passed (2.6s)

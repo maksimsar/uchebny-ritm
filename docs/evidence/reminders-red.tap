@@ -1,0 +1,176 @@
+TAP version 13
+# Subtest: BASE-01 — считает задания выбранного ребёнка
+ok 1 - BASE-01 — считает задания выбранного ребёнка
+  ---
+  duration_ms: 0.457792
+  ...
+# Subtest: BASE-02 — средний балл округляется один раз
+ok 2 - BASE-02 — средний балл округляется один раз
+  ---
+  duration_ms: 0.126667
+  ...
+# Subtest: BASE-03 — разбивка по предметам исключает запланированные задания
+ok 3 - BASE-03 — разбивка по предметам исключает запланированные задания
+  ---
+  duration_ms: 0.624583
+  ...
+# Subtest: BASE-04 — у ребёнка без выполненных заданий балла нет
+ok 4 - BASE-04 — у ребёнка без выполненных заданий балла нет
+  ---
+  duration_ms: 0.491708
+  ...
+# Subtest: BASE-05 — повреждённые или неизвестные настройки восстанавливаются
+ok 5 - BASE-05 — повреждённые или неизвестные настройки восстанавливаются
+  ---
+  duration_ms: 0.261083
+  ...
+# Subtest: R01 — время 25:00 отклоняется без записи
+not ok 6 - R01 — время 25:00 отклоняется без записи
+  ---
+  duration_ms: 1.66075
+  location: './test/reminders.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection (RangeError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (./test/reminders.test.mjs:18:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R02 — при чтении настроек первой версии сохраняется выбранный ребёнок
+not ok 7 - R02 — при чтении настроек первой версии сохраняется выбранный ребёнок
+  ---
+  duration_ms: 0.94125
+  location: './test/reminders.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   childId: 'anya',
+    -   childId: 'misha',
+        reminders: {},
+        v: 2
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    v: 2
+    childId: 'misha'
+    reminders:
+  actual:
+    v: 2
+    childId: 'anya'
+    reminders:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/reminders.test.mjs:24:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R03 — отложенная запись относится к ребёнку, выбранному при отправке
+not ok 8 - R03 — отложенная запись относится к ребёнку, выбранному при отправке
+  ---
+  duration_ms: 0.565167
+  location: './test/reminders.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        childId: 'misha',
+        reminders: {
+    +     misha: '18:30'
+    -     anya: '18:30'
+        },
+        v: 2
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    v: 2
+    childId: 'misha'
+    reminders:
+      anya: '18:30'
+  actual:
+    v: 2
+    childId: 'misha'
+    reminders:
+      misha: '18:30'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/reminders.test.mjs:37:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: R04 — изменение времени одного ребёнка сохраняет время другого
+not ok 9 - R04 — изменение времени одного ребёнка сохраняет время другого
+  ---
+  duration_ms: 0.486625
+  location: './test/reminders.test.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+        anya: '19:20',
+    -   misha: '16:15'
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    anya: '19:20'
+    misha: '16:15'
+  actual:
+    anya: '19:20'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (./test/reminders.test.mjs:45:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: W01 — начало следующей недели не входит в отчёт
+ok 10 - W01 — начало следующей недели не входит в отчёт
+  ---
+  duration_ms: 0.616583
+  ...
+# Subtest: W02 — после полуночи в понедельник по Москве начинается новая неделя
+ok 11 - W02 — после полуночи в понедельник по Москве начинается новая неделя
+  ---
+  duration_ms: 0.070708
+  ...
+# Subtest: W03 — повторная доставка события не создаёт второе задание
+ok 12 - W03 — повторная доставка события не создаёт второе задание
+  ---
+  duration_ms: 0.062166
+  ...
+# Subtest: W04 — результаты другого ребёнка не попадают в отчёт
+ok 13 - W04 — результаты другого ребёнка не попадают в отчёт
+  ---
+  duration_ms: 0.119625
+  ...
+# Subtest: W05 — у пустой недели нет среднего балла
+ok 14 - W05 — у пустой недели нет среднего балла
+  ---
+  duration_ms: 0.057292
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 10
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.8865

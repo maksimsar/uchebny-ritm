@@ -1,0 +1,12 @@
+
+> uchebny-ritm@1.0.0 test:e2e
+> playwright test --workers=1
+
+
+Running 3 tests using 1 worker
+
+  ✓  1 e2e/base.spec.mjs:3:1 › E2E-BASE-01 — родитель выбирает ребёнка, выбор сохраняется (396ms)
+  ✓  2 e2e/weekly.spec.mjs:3:1 › E2E-WEEK-01 — недельный отчёт меняется вместе с ребёнком и периодом (327ms)
+  ✓  3 e2e/weekly.spec.mjs:16:1 › E2E-WEEK-02 — на телефоне управление периодом видно без горизонтальной прокрутки (242ms)
+
+  3 passed (2.2s)
