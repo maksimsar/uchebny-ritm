@@ -14,3 +14,5 @@ export const events = [
   ['m1', 'misha', 'Математика', '2026-12-14T09:00:00Z', 80],
   ['m2', 'misha', 'Окружающий мир', '2026-12-12T10:00:00Z', 90],
 ].map(([id, childId, subject, at, score]) => ({ id, childId, subject, at, score, status: 'done' }));
+
+export const demoDate = new Date('2026-12-15T12:00:00+03:00');
