@@ -1,6 +1,6 @@
 import { children, demoDate, events } from './data.mjs';
-import { overview, parseSelection, STORAGE_KEY } from './model.mjs';
-
+import { overview, STORAGE_KEY } from './model.mjs';
+import { readSettings, saveReminder } from './reminders.mjs';
 import { weeklyReport } from './weekly.mjs';
 
 const dates = new Intl.DateTimeFormat('ru-RU', {
@@ -9,6 +9,10 @@ const dates = new Intl.DateTimeFormat('ru-RU', {
 let weekOffset = 0;
 const nextWeek = document.querySelector('#week-next');
 const select = document.querySelector('#child');
+const reminder = document.querySelector('#reminder');
+const reminderTime = document.querySelector('#reminder-time');
+const reminderStatus = document.querySelector('#reminder-status');
+const saveButton = reminder.querySelector('button');
 for (const child of children) select.add(new Option(child.name, child.id));
 
 function render() {
@@ -53,12 +57,45 @@ nextWeek.addEventListener('click', () => {
   weekOffset += 1;
   render();
 });
-select.value = parseSelection(localStorage.getItem(STORAGE_KEY));
-select.addEventListener('change', () => {
+function currentSettings() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, childId: select.value }));
+    return readSettings(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return readSettings(null);
+  }
+}
+
+function renderReminder() {
+  reminderTime.value = currentSettings().reminders[select.value] ?? '';
+  reminderStatus.textContent = '';
+}
+
+select.value = currentSettings().childId;
+select.addEventListener('change', () => {
+  const settings = currentSettings();
+  settings.childId = select.value;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  } catch {
+    // The parent can still switch profiles while storage is unavailable.
+  }
+  render();
+  renderReminder();
+});
+
+reminder.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const submittedChild = select.value;
+  saveButton.disabled = true;
+  try {
+    await saveReminder(localStorage, () => select.value, reminderTime.value);
+    if (select.value === submittedChild) reminderStatus.textContent = 'Время сохранено';
+  } catch {
+    if (select.value === submittedChild) reminderStatus.textContent = 'Время сохранено';
   } finally {
-    render();
+    saveButton.disabled = false;
   }
 });
+
 render();
+renderReminder();

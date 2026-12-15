@@ -57,3 +57,10 @@ button { cursor: pointer; }
 .week-stats { margin-top: 16px; }
 .week-stats dt { color: var(--muted); }
 .week-stats dd { font-size: 1.7rem; }
+.reminder h2 { margin-bottom: 4px; }
+.reminder form { display: grid; gap: 5px; margin-top: 12px; }
+.form-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.primary { padding: 8px 13px; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 8px; font-weight: 650; }
+.primary:disabled { opacity: .6; cursor: wait; }
+#reminder-status { color: var(--dark); font-size: .9rem; }
+#reminder-status:empty { display: none; }

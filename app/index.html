@@ -53,6 +53,18 @@
       <h2 id="subjects-title">По предметам</h2>
       <div id="subjects"></div>
     </section>
+    <section class="panel reminder" aria-labelledby="reminder-title">
+      <h2 id="reminder-title">Время для занятий</h2>
+      <p class="muted">Расписание хранится в этом браузере.</p>
+      <form id="reminder">
+        <label for="reminder-time">Время занятия</label>
+        <div class="form-controls">
+          <input required id="reminder-time" type="time">
+          <button type="submit" class="primary">Сохранить время</button>
+        </div>
+        <p id="reminder-status" role="status"></p>
+      </form>
+    </section>
   </main>
 </body>
 </html>
