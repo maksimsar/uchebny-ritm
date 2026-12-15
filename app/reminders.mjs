@@ -1,7 +1,7 @@
 import { children } from './data.mjs';
 import { parseSelection, STORAGE_KEY } from './model.mjs';
 
-const validTime = (time) => typeof time === 'string' && /^\d{2}:[0-5]\d$/.test(time);
+const validTime = (time) => typeof time === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time);
 
 export function readSettings(raw) {
   let stored;
@@ -18,16 +18,16 @@ export function readSettings(raw) {
   }
   return {
     v: 2,
-    childId: stored?.v === 2 ? parseSelection(raw) : children[0].id,
+    childId: parseSelection(raw),
     reminders,
   };
 }
 
 export async function saveReminder(storage, getChildId, time, beforeWrite = () => Promise.resolve()) {
   if (!validTime(time)) throw new RangeError('Требуется время в формате ЧЧ:ММ');
-  await beforeWrite();
   const childId = getChildId();
+  await beforeWrite();
   const settings = readSettings(storage.getItem(STORAGE_KEY));
-  settings.reminders = { [childId]: time };
+  settings.reminders[childId] = time;
   storage.setItem(STORAGE_KEY, JSON.stringify(settings));
 }

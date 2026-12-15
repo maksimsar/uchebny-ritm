@@ -91,7 +91,9 @@ reminder.addEventListener('submit', async (event) => {
     await saveReminder(localStorage, () => select.value, reminderTime.value);
     if (select.value === submittedChild) reminderStatus.textContent = 'Время сохранено';
   } catch {
-    if (select.value === submittedChild) reminderStatus.textContent = 'Время сохранено';
+    if (select.value === submittedChild) {
+      reminderStatus.textContent = 'Не удалось сохранить время. Попробуйте ещё раз.';
+    }
   } finally {
     saveButton.disabled = false;
   }
